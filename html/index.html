@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dockerized App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f4f9;
+      --surface: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      /* Subtle grid pattern for light mode */
+      background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .wrapper {
+      max-width: 1000px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slide-up 0.6s ease-out forwards;
+    }
+
+    @media (min-width: 768px) {
+      .wrapper {
+        flex-direction: row;
+      }
+    }
+
+    /* Left Side - Content */
+    .content-section {
+      padding: 4rem 3rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--success-light);
+      color: #047857;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      align-self: flex-start;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    p.description {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      max-width: 90%;
+    }
+
+    /* Right Side - Dashboard / Stats */
+    .stats-section {
+      background: #f9fafb;
+      padding: 4rem 3rem;
+      flex: 0.8;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-box:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-value {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .pulse-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+      animation: pulse-ring 2s infinite;
+    }
+
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="content-section">
+      <div class="tag">System Active</div>
+      <h1>Hello from <br><span>Rohit Roy</span></h1>
+      <p class="description">
+        This static page is currently being served by an Nginx web server running isolated inside a Docker container.
+      </p>
+    </div>
+
+    <div class="stats-section">
+      <div class="stat-box">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <span class="stat-label">Web Server</span>
+          <span class="stat-value">Nginx (Alpine)</span>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">🐳</div>
+        <div class="stat-info">
+          <span class="stat-label">Container</span>
+          <span class="stat-value">Docker Runtime</span>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">🌐</div>
+        <div class="stat-info">
+          <span class="stat-label">Exposed Port</span>
+          <span class="stat-value">TCP : 8080</span>
+        </div>
+      </div>
+
+      <div class="pulse-container">
+        <div class="pulse"></div>
+        Connection Secure & Healthy
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
